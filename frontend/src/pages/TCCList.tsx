@@ -1,10 +1,12 @@
-import { Search, BookOpen, RefreshCw } from 'lucide-react';
+import { Search, BookOpen, RefreshCw, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import TCCDocument from '../components/tccs/TCCDocument';
 import { getTCCs } from '../services/tccService';
 import type { TCC } from '../types/tcc';
 
 export default function TCCList() {
+  const navigate = useNavigate();
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [tccs, setTccs] = useState<TCC[]>([]);
@@ -37,6 +39,7 @@ export default function TCCList() {
     <main className="page-content tcc-list-page">
       <div className="page-heading tcc-list-heading">
         <div><span className="eyebrow">ACERVO ACADÊMICO</span><h1>Trabalhos de Conclusão de Curso</h1><p>Consulte os trabalhos registrados no sistema.</p></div>
+        <button type="button" className="button-primary create-tcc-button" onClick={() => navigate("/tccs/novo")}><Plus size={16}/> Cadastrar TCC</button>
         {!loading && !error && <span className="tcc-result-count">{tccs.length} {tccs.length === 1 ? 'trabalho encontrado' : 'trabalhos encontrados'}</span>}
       </div>
 
