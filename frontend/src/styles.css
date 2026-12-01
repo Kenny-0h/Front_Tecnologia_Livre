@@ -2049,3 +2049,86 @@ h1 {
     }
 }
 
+
+
+/* Módulo de alunos: cartões de identificação estudantil */
+.student-list-page { padding-top: 38px; }
+.student-list-heading { align-items: end; margin-bottom: 25px; }
+.student-card-list { display: flex; flex-direction: column; gap: 13px; }
+.student-id-card {
+  width: 100%; min-width: 0; display: flex; align-items: center; gap: 19px;
+  position: relative; padding: 23px 25px; text-align: left;
+  border: 1px solid var(--border); border-radius: 13px;
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+  cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.student-id-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--accent) 48%,var(--border)); box-shadow: 0 10px 25px rgba(28,40,70,.09); }
+.student-id-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.student-card-mark {
+  width: 49px; height: 49px; flex: 0 0 49px; display: grid; place-items: center;
+  border-radius: 13px; background: var(--accent-soft); color: var(--accent);
+}
+.student-card-content { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.student-card-eyebrow { color: var(--accent); font: 700 9px 'Manrope',sans-serif; letter-spacing: 1.1px; }
+.student-card-name { margin: 5px 0 13px; color: var(--text); font: 800 clamp(17px,2vw,22px) 'Manrope',sans-serif; line-height: 1.35; overflow-wrap: anywhere; }
+.student-card-meta { display: flex; flex-wrap: wrap; gap: 12px 38px; color: var(--text-secondary); font-size: 12px; }
+.student-card-meta > span { display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.student-card-meta small, .course-profile-meta small {
+  color: var(--text-muted); font-size: 9px; font-weight: 700; letter-spacing: .8px;
+}
+.student-card-arrow { color: var(--text-muted); font-size: 19px; flex: 0 0 auto; }
+.student-course-warning { margin: 13px 2px; color: var(--text-muted); font-size: 11px; }
+
+.student-page-heading { align-items: center; }
+.detail-header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.student-profile-card {
+  margin-bottom: 18px; padding: clamp(20px,3.5vw,35px);
+  border: 1px solid var(--border); border-radius: 15px;
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.student-profile-top {
+  display: flex; align-items: center; gap: 11px; padding-bottom: 17px;
+  border-bottom: 2px solid var(--text); color: var(--text-secondary);
+  font: 700 10px 'Manrope',sans-serif; letter-spacing: 1px;
+}
+.student-profile-top svg { color: var(--accent); flex: 0 0 auto; }
+.student-profile-top .document-form-line { height: 1px; flex: 1; background: var(--border); }
+.student-profile-body { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 27px; }
+.student-profile-main { min-width: 0; }
+.student-profile-main h2, .course-profile-body h2 {
+  margin: 7px 0 18px; color: var(--text); font: 800 clamp(21px,3vw,30px) 'Manrope',sans-serif;
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+.student-profile-enrollment { display: flex; flex-direction: column; gap: 5px; }
+.student-profile-enrollment span { color: var(--text-muted); font-size: 9px; font-weight: 700; letter-spacing: .8px; }
+.student-profile-enrollment strong { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.course-profile-body { padding-top: 24px; }
+.course-profile-body h2 { margin: 0 0 18px; }
+.course-profile-meta { display: flex; flex-wrap: wrap; gap: 15px 45px; }
+.course-profile-meta > span { display: flex; flex-direction: column; gap: 5px; }
+.course-profile-meta strong { color: var(--text-secondary); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.student-course-unavailable { padding-top: 22px; color: var(--text-secondary); font-size: 13px; }
+.student-course-unavailable p { margin: 7px 0 13px; color: var(--text-muted); font-size: 12px; }
+.student-course-placeholder { padding: 22px 0 5px; color: var(--text-muted); font-size: 12px; }
+.student-readonly-note { margin: 16px 0 0; color: var(--text-muted); font-size: 11px; }
+
+.student-edit-fields { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(220px,1fr); gap: 20px; padding-top: 25px; }
+.student-input-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: var(--text); font-size: 12px; font-weight: 700; }
+.student-input-field b { color: #d45b68; }
+.student-name-control { font: 700 17px 'Manrope',sans-serif; min-height: 51px; }
+.student-course-select-wrap { max-width: 720px; padding-top: 22px; }
+.student-course-select-wrap select { cursor: pointer; }
+.student-form-page .form-actions { margin-top: 22px; }
+
+@media (max-width: 700px) {
+  .student-list-heading { align-items: flex-start; flex-wrap: wrap; }
+  .student-list-heading .create-tcc-button { order: 2; }
+  .student-list-heading .tcc-result-count { order: 3; padding: 0; }
+  .student-id-card { align-items: flex-start; gap: 12px; padding: 18px 15px; }
+  .student-card-mark { width: 40px; height: 40px; flex-basis: 40px; }
+  .student-card-meta { flex-direction: column; gap: 10px; }
+  .student-page-heading { align-items: flex-start; flex-direction: column; }
+  .detail-header-actions { width: 100%; }
+  .student-profile-body { align-items: flex-start; flex-direction: column; }
+  .student-edit-fields { grid-template-columns: 1fr; }
+}
