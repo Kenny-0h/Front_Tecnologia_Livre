@@ -8,6 +8,9 @@ import TCCDetail from './pages/TCCDetail';
 import StudentList from './pages/StudentList';
 import StudentDetail from './pages/StudentDetail';
 import StudentForm from './pages/StudentForm';
+import ProfessorList from './pages/ProfessorList';
+import ProfessorDetail from './pages/ProfessorDetail';
+import ProfessorForm from './pages/ProfessorForm';
 
 function ComingSoon({ title }: { title: string }) {
   return <main className="page-content placeholder-page"><span className="eyebrow">ÁREA DO SISTEMA</span><h1>{title}</h1><p>Esta tela será implementada na próxima etapa do projeto.</p></main>;
@@ -28,7 +31,10 @@ export default function App() {
           <Route path="/alunos/novo" element={<StudentForm />} />
           <Route path="/alunos/:id/editar" element={<StudentForm />} />
           <Route path="/alunos/:id" element={<StudentDetail />} />
-          <Route path="/professores" element={<ComingSoon title="Professores" />} />
+          <Route path="/professores" element={<ProfessorList />} />
+          <Route path="/professores/novo" element={<ProfessorForm />} />
+          <Route path="/professores/:id/editar" element={<ProfessorForm />} />
+          <Route path="/professores/:id" element={<ProfessorDetail />} />
           <Route path="/cursos" element={<ComingSoon title="Cursos" />} />
           <Route path="/departamentos" element={<ComingSoon title="Departamentos" />} />
           <Route path="/unidades-academicas" element={<ComingSoon title="Unidades Acadêmicas" />} />
