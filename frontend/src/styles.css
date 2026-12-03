@@ -2132,3 +2132,50 @@ h1 {
   .student-profile-body { align-items: flex-start; flex-direction: column; }
   .student-edit-fields { grid-template-columns: 1fr; }
 }
+
+
+/* Módulo de professores */
+.professor-list-page { padding-top: 38px; }
+.professor-list-heading { align-items: end; margin-bottom: 25px; }
+.professor-list-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.professor-card-list { display: flex; flex-direction: column; gap: 13px; }
+.professor-id-card {
+  width: 100%; min-width: 0; display: flex; align-items: center; gap: 19px;
+  position: relative; padding: 23px 25px; text-align: left;
+  border: 1px solid var(--border); border-radius: 13px;
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+  cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.professor-id-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--accent) 48%,var(--border)); box-shadow: 0 10px 25px rgba(28,40,70,.09); }
+.professor-id-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.professor-card-mark { width: 49px; height: 49px; flex: 0 0 49px; display: grid; place-items: center; border-radius: 13px; background: var(--accent-soft); color: var(--accent); }
+.professor-card-content { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.professor-card-eyebrow { color: var(--accent); font: 700 9px 'Manrope',sans-serif; letter-spacing: 1.1px; }
+.professor-card-name { margin: 5px 0 13px; color: var(--text); font: 800 clamp(17px,2vw,22px) 'Manrope',sans-serif; line-height: 1.35; overflow-wrap: anywhere; }
+.professor-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; color: var(--text-secondary); font-size: 12px; }
+.professor-card-meta > span { display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.professor-card-meta small { color: var(--text-muted); font-size: 9px; font-weight: 700; letter-spacing: .8px; }
+.professor-department-warning { margin: 13px 2px; color: var(--text-muted); font-size: 12px; }
+.professor-form-fields { padding-top: 25px; max-width: 900px; }
+.professor-form-fields small { color: var(--text-muted); font-size: 10px; font-weight: 500; text-align: right; }
+.professor-department-select-wrap { max-width: 720px; padding-top: 22px; }
+.professor-department-select-wrap select { cursor: pointer; }
+.professor-form-page .form-actions { margin-top: 22px; }
+@media (max-width: 700px) {
+  .professor-list-heading { align-items: flex-start; flex-wrap: wrap; }
+  .professor-list-actions { width: 100%; justify-content: space-between; }
+  .professor-id-card { align-items: flex-start; gap: 12px; padding: 18px 15px; }
+  .professor-card-mark { width: 40px; height: 40px; flex-basis: 40px; }
+  .professor-card-meta { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+/* Módulos de cursos, departamentos e unidades acadêmicas */
+.entity-form-stack { display: flex; flex-direction: column; gap: 20px; padding-top: 25px; max-width: 900px; }
+.entity-edit-grid-two { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.4fr); gap: 20px; }
+.entity-edit-grid-single { max-width: 320px; }
+.entity-field-footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.entity-field-footer small { color: var(--text-muted); font-size: 10px; font-weight: 500; white-space: nowrap; }
+.entity-field-error { color: #d45b68; font-size: 11px; font-weight: 600; line-height: 1.4; }
+@media (max-width: 700px) {
+  .entity-edit-grid-two { grid-template-columns: 1fr; }
+  .entity-edit-grid-single { max-width: none; }
+}

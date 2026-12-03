@@ -8,10 +8,18 @@ import TCCDetail from './pages/TCCDetail';
 import StudentList from './pages/StudentList';
 import StudentDetail from './pages/StudentDetail';
 import StudentForm from './pages/StudentForm';
-
-function ComingSoon({ title }: { title: string }) {
-  return <main className="page-content placeholder-page"><span className="eyebrow">ÁREA DO SISTEMA</span><h1>{title}</h1><p>Esta tela será implementada na próxima etapa do projeto.</p></main>;
-}
+import ProfessorList from './pages/ProfessorList';
+import ProfessorDetail from './pages/ProfessorDetail';
+import ProfessorForm from './pages/ProfessorForm';
+import CourseList from './pages/CourseList';
+import CourseDetail from './pages/CourseDetail';
+import CourseForm from './pages/CourseForm';
+import DepartmentList from './pages/DepartmentList';
+import DepartmentDetail from './pages/DepartmentDetail';
+import DepartmentForm from './pages/DepartmentForm';
+import AcademicUnitList from './pages/AcademicUnitList';
+import AcademicUnitDetail from './pages/AcademicUnitDetail';
+import AcademicUnitForm from './pages/AcademicUnitForm';
 
 export default function App() {
   return (
@@ -28,10 +36,22 @@ export default function App() {
           <Route path="/alunos/novo" element={<StudentForm />} />
           <Route path="/alunos/:id/editar" element={<StudentForm />} />
           <Route path="/alunos/:id" element={<StudentDetail />} />
-          <Route path="/professores" element={<ComingSoon title="Professores" />} />
-          <Route path="/cursos" element={<ComingSoon title="Cursos" />} />
-          <Route path="/departamentos" element={<ComingSoon title="Departamentos" />} />
-          <Route path="/unidades-academicas" element={<ComingSoon title="Unidades Acadêmicas" />} />
+          <Route path="/professores" element={<ProfessorList />} />
+          <Route path="/professores/novo" element={<ProfessorForm />} />
+          <Route path="/professores/:id/editar" element={<ProfessorForm />} />
+          <Route path="/professores/:id" element={<ProfessorDetail />} />
+          <Route path="/cursos" element={<CourseList />} />
+          <Route path="/cursos/novo" element={<CourseForm />} />
+          <Route path="/cursos/:id/editar" element={<CourseForm />} />
+          <Route path="/cursos/:id" element={<CourseDetail />} />
+          <Route path="/departamentos" element={<DepartmentList />} />
+          <Route path="/departamentos/novo" element={<DepartmentForm />} />
+          <Route path="/departamentos/:id/editar" element={<DepartmentForm />} />
+          <Route path="/departamentos/:id" element={<DepartmentDetail />} />
+          <Route path="/unidades-academicas" element={<AcademicUnitList />} />
+          <Route path="/unidades-academicas/novo" element={<AcademicUnitForm />} />
+          <Route path="/unidades-academicas/:id/editar" element={<AcademicUnitForm />} />
+          <Route path="/unidades-academicas/:id" element={<AcademicUnitDetail />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Footer />
