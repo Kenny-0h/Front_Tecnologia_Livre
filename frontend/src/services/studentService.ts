@@ -83,3 +83,6 @@ export function updateStudent(id: number, payload: Pick<Student, 'nome' | 'matri
     body: JSON.stringify(payload),
   });
 }
+export function clearCoursesCache() {
+  coursesCache = null;
+}
