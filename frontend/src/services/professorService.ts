@@ -61,3 +61,6 @@ export function createProfessor(payload: Pick<Professor, 'nome' | 'departamento'
 export function updateProfessor(id: number, payload: Pick<Professor, 'nome' | 'departamento'>) {
   return request<Professor>(`${API}/professores/${id}/`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
+export function clearDepartmentsCache() {
+  departmentsCache = null;
+}
